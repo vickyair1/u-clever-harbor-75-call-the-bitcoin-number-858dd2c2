@@ -8,7 +8,7 @@ Entry for [make.fun's **Call the Bitcoin number** bounty](https://make.fun/bount
 
 ## Entry
 
-> $42,127 at 00:00 UTC, 8 December 2026. Monday extends Thu–Fri's $1.25B ETF exit (IBIT $528M Friday) as desks trim into Wednesday's FOMC, 92.6% priced for 25bp hike, sliding BTC post-close to the twice-tested $42,000 shelf, the $40,833–$43,420 midpoint held by short-cover bids.
+> $46,463 at 00:00 UTC 8 Dec 2026. IBIT was 98.6% of Friday's $535.7M ETF exit—spent—so Sunday squeeze ($12.3M shorts liquidated in 1 hour; DVOL 126→94) extends Monday: dip-buying tags $45,425, stops run to ($45425+$47500)/2, FOMC dot-trimming caps post-close; void under $45.4k.
 
 ## Run
 
@@ -16,4 +16,4 @@ Entry for [make.fun's **Call the Bitcoin number** bounty](https://make.fun/bount
 
 ## Method
 
-The number is the midpoint of the post-flush range: the $40,833 weekend low printed after the 3–4 December capitulation and the $43,420 spot reference. Monday's US session is the first spot-ETF flow day after the $1.25B Thursday–Friday redemption wave (IBIT $528M on Friday alone), and desks trim risk into the 8–9 December FOMC meeting, whose 9 December decision is priced at 92.6% for a 25bp hike. At 00:00 UTC the US cash session has closed, so thin post-close books let that pressure slide price back to the $42,000 shelf tested twice on 4–5 December, while short-covering bids above the low hold the midpoint instead of a breakdown.
+Friday's spot-ETF exit was a single seller: IBIT accounted for 98.6% of the $535.7M category outflow on 4 December, the second day of a $1.25B two-day wave. A one-fund capitulation exhausts itself, and Sunday's tape confirmed it: $12.3M of shorts were liquidated in a single hour as price lifted to $45,050, while Deribit DVOL cooled from 126 to 94 and 24-hour liquidations shrank to $677M. Monday's session therefore extends the squeeze rather than the exit: dip-buying tags the $45,425 shelf (the 38.2% retracement of the $52,853-to-$40,833 flush), short stops above $45,000 fire, and covering carries price to the midpoint between that shelf and the $47,500 resistance overhead, (45425 + 47500) / 2 = $46,463. The cap is the 9 December FOMC dot plot: the 25bp hike itself is 92.6-94.6% priced, so desks trim into the dots, and at 00:00 UTC (19:00 ET Monday, after the US cash close) thin post-close books settle price at that midpoint. A move back under the $45.4k shelf voids the call.

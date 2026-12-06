@@ -1,36 +1,33 @@
-"""Call the Bitcoin number: write the entry text to /output/entry.txt."""
+"""Emit the Bitcoin call for 00:00 UTC on 8 December 2026.
+
+The number is the midpoint between the 38.2% retracement shelf of the
+3-5 December flush ($52,853 down to $40,833, giving $45,425) and the
+next resistance overhead ($47,500): (45425 + 47500) / 2 = 46462.5,
+rounded to $46,463.
+"""
 
 import os
 
-ENTRY = (
-    "$42,127 at 00:00 UTC, 8 December 2026. Monday extends Thu\u2013Fri's $1.25B ETF exit "
-    "(IBIT $528M Friday) as desks trim into Wednesday's FOMC, 92.6% priced for 25bp hike, "
-    "sliding BTC post-close to the twice-tested $42,000 shelf, the $40,833\u2013$43,420 "
-    "midpoint held by short-cover bids."
+SHELF = 45425
+RESISTANCE = 47500
+TARGET = (SHELF + RESISTANCE + 1) // 2  # 46462.5 rounds up to 46463
+
+CALL = (
+    f"${TARGET:,} at 00:00 UTC 8 Dec 2026. "
+    "IBIT was 98.6% of Friday's $535.7M ETF exit—spent—so Sunday "
+    "squeeze ($12.3M shorts liquidated in 1 hour; DVOL 126→94) "
+    "extends Monday: dip-buying tags $45,425, stops run to "
+    "($45425+$47500)/2, FOMC dot-trimming caps post-close; "
+    "void under $45.4k."
 )
 
 
-def check_entry(text: str) -> None:
-    if not 1 <= len(text) <= 280:
-        raise ValueError(f"entry length {len(text)} outside 1-280")
-    if not text.startswith("$"):
-        raise ValueError("entry must open with the called number")
-
-
 def main() -> None:
-    check_entry(ENTRY)
-    for path in ("/output/entry.txt", os.path.join("output", "entry.txt")):
-        try:
-            os.makedirs(os.path.dirname(path), exist_ok=True)
-            with open(path, "w", encoding="utf-8") as f:
-                f.write(ENTRY)
-            with open(path, encoding="utf-8") as f:
-                if f.read() != ENTRY:
-                    raise OSError("written entry does not match ENTRY")
-            return
-        except OSError:
-            continue
-    raise OSError("could not write entry.txt")
+    assert 1 <= len(CALL) <= 280, "entry must fit the 1-280 character gate"
+    out_dir = "/output"
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as fh:
+        fh.write(CALL)
 
 
 if __name__ == "__main__":
