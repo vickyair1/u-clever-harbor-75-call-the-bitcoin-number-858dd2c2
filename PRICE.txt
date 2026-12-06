@@ -1,0 +1,27 @@
+PRICE REFRESH — parent: re-run this before mirroring/submitting (~20:00 WIB 6 Dec 2026).
+
+Current entry number: $42,127
+Formula: N = round((LOW + SPOT_REF) / 2)
+  LOW      = lowest BTC print since the 3-4 Dec flush = $40,833 (update if a lower print occurs)
+  SPOT_REF = BTC spot at refresh time (Coinbase: https://api.coinbase.com/v2/prices/BTC-USD/spot)
+At build time (01:28 UTC 6 Dec): spot $43,420 -> N = $42,127. Move vs spot: -3.0%.
+
+Update steps:
+1. Fetch fresh spot. Recompute N. If N changes, edit BOTH repo/entry.txt and the ENTRY
+   constant in repo/main.py (keep them byte-identical), and update the range in the text:
+   "$<LOW>-$<SPOT_REF> midpoint" with thousands separators. Keep total <= 280 chars
+   (current 277; number width is stable while N stays 5 digits).
+2. Re-verify the two dated specifics:
+   - ETF exit: $1.25B Thu-Fri total, IBIT $528M Friday (Farside/The Block). Monday's own
+     flow print lands after the US close Monday; at submit time Sunday there is no newer
+     print, so these stand.
+   - FOMC: 92.6% priced for 25bp hike (CME FedWatch, 4 Dec print). Re-check FedWatch;
+     if odds moved >3 points, update the percentage in the text.
+3. Contingency: if spot at refresh is ABOVE $45,428 (Friday bounce high), the shelf-retest
+   thesis is stale. Switch to the bounce variant (recompute its numbers the same way):
+   "$44,612 at 00:00 UTC, 8 December 2026. Funding at -0.04% after $4B of realized
+   capitulation losses crowds shorts into Monday, so short-covering lifts BTC 2.7% off
+   Sunday's $43,420 toward Friday's $45,028 close, capped below $45,428 by trapped longs
+   and Wednesday's priced-in 25bp FOMC hike."
+   (Update $43,420 to fresh spot, % = (N/spot - 1), keep <= 280 chars.)
+4. Re-run: python3 repo/main.py, confirm output/entry.txt is 1-280 chars, then commit.
