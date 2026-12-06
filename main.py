@@ -10,13 +10,23 @@ ENTRY = (
 )
 
 
+def check_entry(text: str) -> None:
+    if not 1 <= len(text) <= 280:
+        raise ValueError(f"entry length {len(text)} outside 1-280")
+    if not text.startswith("$"):
+        raise ValueError("entry must open with the called number")
+
+
 def main() -> None:
-    assert 1 <= len(ENTRY) <= 280
+    check_entry(ENTRY)
     for path in ("/output/entry.txt", os.path.join("output", "entry.txt")):
         try:
             os.makedirs(os.path.dirname(path), exist_ok=True)
             with open(path, "w", encoding="utf-8") as f:
                 f.write(ENTRY)
+            with open(path, encoding="utf-8") as f:
+                if f.read() != ENTRY:
+                    raise OSError("written entry does not match ENTRY")
             return
         except OSError:
             continue
